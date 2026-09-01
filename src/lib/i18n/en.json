@@ -1,0 +1,225 @@
+{
+  "app": {
+    "name": "CensusSaathi",
+    "subtitle": "National Census & Community Voice Companion",
+    "tagline": "Empowering Every Citizen, Hearing Every Community",
+    "taglineSub": "A secure, accessible, multilingual guide to national demographic participation and community empowerment."
+  },
+  "nav": {
+    "home": "Home",
+    "understand": "Understand",
+    "census": "Guided Census",
+    "communityVoice": "Community Voice",
+    "communityPulse": "Community Pulse",
+    "language": "Language",
+    "login": "Sign In",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile",
+    "offlineStatus": "Offline Mode",
+    "onlineStatus": "Online"
+  },
+  "langModal": {
+    "title": "Select Your Preferred Language",
+    "subtitle": "Choose the language you are most comfortable with. You can change this anytime from the navigation bar.",
+    "selectPrompt": "Choose Language",
+    "confirm": "Continue in this Language",
+    "badge": "Active"
+  },
+  "hero": {
+    "badge": "Official Civic Innovation Prototype",
+    "title": "Your Voice Shapes the Nation's Future",
+    "description": "CensusSaathi makes national census participation simple, private, and accessible. Understand complex questions with AI assistance, complete forms even offline, and voice local neighborhood issues.",
+    "startCensus": "Start Guided Census",
+    "reportIssue": "Report Community Issue",
+    "explorePulse": "Explore Community Pulse",
+    "understandLink": "Why Does the Census Matter?"
+  },
+  "understand": {
+    "title": "Why the Census Matters to You",
+    "subtitle": "Census data directly shapes schools, hospitals, roads, water supply, and public services in your neighborhood.",
+    "pillars": {
+      "planning": {
+        "title": "Fair Resource Allocation",
+        "desc": "Ensures government welfare funds, healthcare centers, and educational institutions are distributed where real families live."
+      },
+      "representation": {
+        "title": "Democratic Representation",
+        "desc": "Determines parliamentary and legislative constituency boundaries so your community receives fair democratic voice."
+      },
+      "privacy": {
+        "title": "Strict Data Privacy",
+        "desc": "Census records are protected by statistical secrecy. Personal data is never shared for commercial advertising or law enforcement."
+      },
+      "community": {
+        "title": "Community Empowerment",
+        "desc": "Connects demographic data with local civic issues to give community leaders actionable insights into neighborhood needs."
+      }
+    }
+  },
+  "census": {
+    "wizardTitle": "National Census 2026 Questionnaire",
+    "step1": "Dwelling & Location",
+    "step2": "Household Roster",
+    "step3": "Member Demographics",
+    "step4": "Consistency Review",
+    "step5": "Confirmation & Receipt",
+    "dwelling": {
+      "title": "Dwelling & Household Location",
+      "subtitle": "Provide general details about your residence and basic household amenities.",
+      "state": "State / Union Territory",
+      "district": "District",
+      "subDistrict": "Tehsil / Sub-District",
+      "villageTown": "Village / Town",
+      "wardPin": "Ward Number or PIN Code",
+      "dwellingType": "Dwelling Construction Type",
+      "dwellingTypePucca": "Pucca (Concrete roof and brick/stone walls)",
+      "dwellingTypeSemiPucca": "Semi-Pucca (Permanent walls with temporary roof)",
+      "dwellingTypeKutcha": "Kutcha (Thatch, mud, unburnt bricks, or bamboo)",
+      "ownership": "Ownership Status",
+      "ownershipOwned": "Owned",
+      "ownershipRented": "Rented",
+      "ownershipOther": "Other / Temporary",
+      "waterSource": "Primary Drinking Water Source",
+      "waterTap": "Treated Tap Water inside premises",
+      "waterWell": "Covered Well / Borewell",
+      "waterHandpump": "Handpump / Public Tap",
+      "waterOther": "Other source",
+      "electricity": "Electricity Connection Available?",
+      "sanitation": "Sanitation / Toilet Facility Available?",
+      "sanitationExclusive": "Exclusive Flush Toilet inside household",
+      "sanitationShared": "Shared / Community Toilet",
+      "sanitationNone": "No dedicated facility"
+    },
+    "household": {
+      "title": "Household Size & Head of Family",
+      "subtitle": "Indicate how many regular members reside in this household.",
+      "totalMembers": "Total Number of Regular Household Members",
+      "headName": "Full Name of Head of Household",
+      "headGender": "Gender of Head of Household",
+      "headAge": "Age of Head of Household"
+    },
+    "members": {
+      "title": "Household Member Demographics",
+      "subtitle": "Add demographic information for every family member currently residing in this household.",
+      "addMember": "Add Household Member",
+      "memberHeading": "Member #",
+      "fullName": "Full Legal Name",
+      "relation": "Relationship to Head of Household",
+      "gender": "Gender",
+      "genderMale": "Male",
+      "genderFemale": "Female",
+      "genderTransgender": "Transgender",
+      "genderOther": "Other",
+      "age": "Age (Completed Years)",
+      "maritalStatus": "Marital Status",
+      "maritalNever": "Never Married",
+      "maritalMarried": "Currently Married",
+      "maritalWidowed": "Widowed",
+      "maritalDivorced": "Divorced / Separated",
+      "literacy": "Can this person read and write?",
+      "education": "Highest Educational Level Attained",
+      "eduPrimary": "Primary / Middle School",
+      "eduSecondary": "Secondary / Higher Secondary (10th/12th)",
+      "eduGraduate": "Graduate / Degree",
+      "eduPostgraduate": "Postgraduate / Doctorate",
+      "eduNone": "No formal schooling",
+      "occupation": "Primary Economic Activity / Occupation",
+      "removeMember": "Remove Member"
+    },
+    "review": {
+      "title": "Consistency & Accuracy Review",
+      "subtitle": "Our Accuracy Assistant has reviewed your answers. Please double-check any highlighted items before final submission.",
+      "allGood": "All consistency checks passed! Your demographic information is coherent and complete.",
+      "warningHeading": "Please Review the Following Details",
+      "confirmHeading": "Data Privacy & Verification Acknowledgment",
+      "confirmText": "I certify that the household demographic details entered above are accurate to the best of my knowledge. I understand this information is collected strictly for census demographic aggregation.",
+      "submitBtn": "Submit Census Questionnaire",
+      "savingDraft": "Saving Draft Locally..."
+    },
+    "receipt": {
+      "title": "Census Participation Receipt",
+      "subtitle": "Thank you for fulfilling your civic duty! Your household submission has been securely recorded.",
+      "refCodeLabel": "Anonymized Submission Reference Code",
+      "hashLabel": "Cryptographic Integrity Hash (SHA-256)",
+      "timestampLabel": "Submission Timestamp",
+      "downloadBtn": "Print / Save Receipt",
+      "returnHome": "Back to Home",
+      "voiceCTA": "Would you like to report a local civic issue in your ward?"
+    }
+  },
+  "ai": {
+    "drawerTitle": "AI Census Guide",
+    "drawerSubtitle": "Ask questions or click any term in the form to get simple, plain-language explanations.",
+    "placeholder": "Ask e.g., 'What is a Pucca house?' or 'What counts as primary occupation?'",
+    "askBtn": "Ask AI",
+    "loading": "Generating plain-language explanation...",
+    "disclaimer": "AI Census Guide provides read-only guidance. It will never alter your official responses.",
+    "consistencyBadge": "Accuracy Assistant Notice"
+  },
+  "community": {
+    "title": "Community Voice",
+    "subtitle": "Report civic issues in your neighborhood. Help identify patterns and prioritize community improvements.",
+    "category": "Issue Category",
+    "catRoads": "Roads & Potholes",
+    "catWater": "Water Supply & Leakage",
+    "catSanitation": "Sanitation & Waste Management",
+    "catStreetlights": "Streetlights & Night Safety",
+    "catPower": "Power Outages & Grid Issues",
+    "catInfra": "Public Buildings & Infrastructure",
+    "reportTitle": "Issue Summary / Title",
+    "description": "Detailed Description of the Issue",
+    "location": "Locality / Landmark",
+    "attachPhoto": "Attach Photo Evidence",
+    "uploadHint": "Max 5MB (JPEG, PNG, WebP). EXIF device metadata is automatically stripped for privacy.",
+    "submitReport": "Submit Community Report",
+    "aiAnalysis": "AI Analysis: Duplicate & Pattern Detection",
+    "duplicateAlert": "Similar issues have recently been reported in your ward. Your report will be aggregated to increase visibility.",
+    "pulseTitle": "Community Pulse Dashboard",
+    "pulseSubtitle": "Aggregated civic insights and issue trends across wards. Reporter identities are 100% private.",
+    "totalReports": "Total Community Reports",
+    "topCategory": "Top Reported Need",
+    "resolvedRate": "Aggregated Clusters",
+    "filterCategory": "Filter by Category",
+    "allCategories": "All Categories",
+    "noReports": "No reports submitted for this filter yet."
+  },
+  "auth": {
+    "loginTitle": "Sign In to CensusSaathi",
+    "registerTitle": "Create a Citizen Account",
+    "phone": "Mobile Number",
+    "password": "Password",
+    "fullName": "Full Legal Name",
+    "otpTitle": "Two-Step OTP Verification",
+    "otpSubtitle": "Enter the 6-digit verification code sent to your mobile number.",
+    "otpPlaceholder": "6-Digit Code",
+    "verifyBtn": "Verify & Continue",
+    "resendOtp": "Resend OTP",
+    "resendCooldown": "Resend code in",
+    "seconds": "s",
+    "loginBtn": "Sign In",
+    "registerBtn": "Create Account",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already registered?"
+  },
+  "offline": {
+    "banner": "You are currently working offline. All responses are saved safely on your device.",
+    "syncing": "Syncing pending data with server...",
+    "synced": "All offline changes successfully synced!"
+  },
+  "common": {
+    "next": "Next Step",
+    "prev": "Previous Step",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "yes": "Yes",
+    "no": "No",
+    "select": "Select...",
+    "tryAgain": "Try Again",
+    "close": "Close"
+  }
+}

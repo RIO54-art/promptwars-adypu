@@ -1,0 +1,425 @@
+{
+  "users": {
+    "usr_757d1b074073e001": {
+      "id": "usr_757d1b074073e001",
+      "phoneNumber": "8087684711",
+      "fullName": "anup",
+      "passwordHash": "35477b42ac91a9b96bd06721ca27cf38:6f9bf6e70749e96c3472c37e3cde43d893087e7d26a42310823276bcf4f97cff478701c53654a3605e2de03ea1af5016ff0f5069539f563067a8bb8d525def08",
+      "role": "CITIZEN",
+      "isPhoneVerified": true,
+      "createdAt": "2026-09-01T14:06:54.916Z"
+    }
+  },
+  "otps": {
+    "otp_c5d432623803e7e5": {
+      "id": "otp_c5d432623803e7e5",
+      "phoneNumber": "8087684711",
+      "codeHash": "2245aa5d6e97a63101be7f1ddde21cf63ad4c4ae3f551caec8410b3803f4fddd",
+      "purpose": "REGISTRATION",
+      "attemptsRemaining": 3,
+      "expiresAt": 1788271914920,
+      "isConsumed": true,
+      "createdAt": 1788271614920
+    }
+  },
+  "submissions": {
+    "sub_aa2b4fc41e2d1f8e": {
+      "id": "sub_aa2b4fc41e2d1f8e",
+      "userId": "usr_757d1b074073e001",
+      "referenceCode": "CS-2026-D61CB0",
+      "submissionHash": "b82670ada9cf0926f318a8f86f215b93ce2fd3dfd5fc91af0e9ef87c798e34d9",
+      "formData": {
+        "dwelling": {
+          "state": "Maharashtra",
+          "district": "Pune",
+          "subDistrict": "Haveli",
+          "villageTown": "Pune Municipal Corporation",
+          "wardOrPin": "411032",
+          "dwellingType": "PUCCA",
+          "ownershipStatus": "OWNED",
+          "drinkingWaterSource": "TAP_INSIDE",
+          "electricityAccess": true,
+          "sanitationFacility": "EXCLUSIVE_FLUSH"
+        },
+        "household": {
+          "totalMembers": 3,
+          "headName": "Anup Bhogawade",
+          "headGender": "MALE",
+          "headAge": 42
+        },
+        "members": [
+          {
+            "id": "mem_1",
+            "fullName": "Anup Bhogawade",
+            "relationshipToHead": "Self / Head",
+            "gender": "MALE",
+            "age": 42,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Software Engineer"
+          },
+          {
+            "id": "mem_2",
+            "fullName": "Pooja Bhogawade",
+            "relationshipToHead": "Spouse",
+            "gender": "FEMALE",
+            "age": 39,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Teacher"
+          },
+          {
+            "id": "mem_3",
+            "fullName": "Aarav Bhogawade",
+            "relationshipToHead": "Son",
+            "gender": "MALE",
+            "age": 12,
+            "maritalStatus": "NEVER_MARRIED",
+            "isLiterate": true,
+            "educationLevel": "PRIMARY",
+            "primaryOccupation": "Student"
+          }
+        ],
+        "acknowledgment": true
+      },
+      "submittedAt": "2026-09-01T14:08:01.950Z",
+      "status": "SUBMITTED"
+    },
+    "sub_3af869ddbd927c13": {
+      "id": "sub_3af869ddbd927c13",
+      "userId": "usr_757d1b074073e001",
+      "referenceCode": "CS-2026-B79B0B",
+      "submissionHash": "ed09bf5418a1cb6037fdf99fec6961f6a7eefc6b16619f3a9fdaca15b42d4f8e",
+      "formData": {
+        "dwelling": {
+          "state": "Maharashtra",
+          "district": "Pune",
+          "subDistrict": "Haveli",
+          "villageTown": "Pune Municipal Corporation",
+          "wardOrPin": "411032",
+          "dwellingType": "PUCCA",
+          "ownershipStatus": "OWNED",
+          "drinkingWaterSource": "TAP_INSIDE",
+          "electricityAccess": true,
+          "sanitationFacility": "EXCLUSIVE_FLUSH"
+        },
+        "household": {
+          "totalMembers": 3,
+          "headName": "Anup Bhogawade",
+          "headGender": "MALE",
+          "headAge": 42
+        },
+        "members": [
+          {
+            "id": "mem_1",
+            "fullName": "Anup Bhogawade",
+            "relationshipToHead": "Self / Head",
+            "gender": "MALE",
+            "age": 42,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Software Engineer"
+          },
+          {
+            "id": "mem_2",
+            "fullName": "Pooja Bhogawade",
+            "relationshipToHead": "Spouse",
+            "gender": "FEMALE",
+            "age": 39,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Teacher"
+          },
+          {
+            "id": "mem_3",
+            "fullName": "Aarav Bhogawade",
+            "relationshipToHead": "Son",
+            "gender": "MALE",
+            "age": 12,
+            "maritalStatus": "NEVER_MARRIED",
+            "isLiterate": true,
+            "educationLevel": "PRIMARY",
+            "primaryOccupation": "Student"
+          }
+        ],
+        "acknowledgment": true
+      },
+      "submittedAt": "2026-09-01T14:08:04.871Z",
+      "status": "SUBMITTED"
+    },
+    "sub_e55178ad593f97fa": {
+      "id": "sub_e55178ad593f97fa",
+      "userId": "usr_757d1b074073e001",
+      "referenceCode": "CS-2026-553C6F",
+      "submissionHash": "2f9dc577ef6badb1d0a348efe190a986da0c55de09248fdaee60c992e6691299",
+      "formData": {
+        "dwelling": {
+          "state": "Maharashtra",
+          "district": "Pune",
+          "subDistrict": "Haveli",
+          "villageTown": "Pune Municipal Corporation",
+          "wardOrPin": "411032",
+          "dwellingType": "PUCCA",
+          "ownershipStatus": "OWNED",
+          "drinkingWaterSource": "TAP_INSIDE",
+          "electricityAccess": true,
+          "sanitationFacility": "EXCLUSIVE_FLUSH"
+        },
+        "household": {
+          "totalMembers": 3,
+          "headName": "Anup Bhogawade",
+          "headGender": "MALE",
+          "headAge": 42
+        },
+        "members": [
+          {
+            "id": "mem_1",
+            "fullName": "Anup Bhogawade",
+            "relationshipToHead": "Self / Head",
+            "gender": "MALE",
+            "age": 42,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Software Engineer"
+          },
+          {
+            "id": "mem_2",
+            "fullName": "Pooja Bhogawade",
+            "relationshipToHead": "Spouse",
+            "gender": "FEMALE",
+            "age": 39,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Teacher"
+          },
+          {
+            "id": "mem_3",
+            "fullName": "Aarav Bhogawade",
+            "relationshipToHead": "Son",
+            "gender": "MALE",
+            "age": 12,
+            "maritalStatus": "NEVER_MARRIED",
+            "isLiterate": true,
+            "educationLevel": "PRIMARY",
+            "primaryOccupation": "Student"
+          }
+        ],
+        "acknowledgment": true
+      },
+      "submittedAt": "2026-09-01T14:08:33.943Z",
+      "status": "SUBMITTED"
+    },
+    "sub_a7f2ef210d4a84b9": {
+      "id": "sub_a7f2ef210d4a84b9",
+      "userId": "usr_757d1b074073e001",
+      "referenceCode": "CS-2026-E10762",
+      "submissionHash": "c2f9afcfbb6d1ce845f090695bea3c8a0b0e7b3fe697db174dc91a9944412c0b",
+      "formData": {
+        "dwelling": {
+          "state": "Maharashtra",
+          "district": "Pune",
+          "subDistrict": "Haveli",
+          "villageTown": "Pune Municipal Corporation",
+          "wardOrPin": "411032",
+          "dwellingType": "PUCCA",
+          "ownershipStatus": "OWNED",
+          "drinkingWaterSource": "TAP_INSIDE",
+          "electricityAccess": true,
+          "sanitationFacility": "EXCLUSIVE_FLUSH"
+        },
+        "household": {
+          "totalMembers": 3,
+          "headName": "Anup Bhogawade",
+          "headGender": "MALE",
+          "headAge": 42
+        },
+        "members": [
+          {
+            "id": "mem_1",
+            "fullName": "Anup Bhogawade",
+            "relationshipToHead": "Self / Head",
+            "gender": "MALE",
+            "age": 42,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Software Engineer"
+          }
+        ],
+        "acknowledgment": true
+      },
+      "submittedAt": "2026-09-01T14:15:09.105Z",
+      "status": "SUBMITTED"
+    },
+    "sub_e7edcf5e3408e58c": {
+      "id": "sub_e7edcf5e3408e58c",
+      "userId": "usr_757d1b074073e001",
+      "referenceCode": "CS-2026-FD44AB",
+      "submissionHash": "46c041523c0a1f429a6aad6946176a8e60d64422785898fb32bcd5d9dfdbf943",
+      "formData": {
+        "dwelling": {
+          "state": "Maharashtra",
+          "district": "Pune",
+          "subDistrict": "Haveli",
+          "villageTown": "Pune Municipal Corporation",
+          "wardOrPin": "411032",
+          "dwellingType": "PUCCA",
+          "ownershipStatus": "OWNED",
+          "drinkingWaterSource": "TAP_INSIDE",
+          "electricityAccess": true,
+          "sanitationFacility": "EXCLUSIVE_FLUSH"
+        },
+        "household": {
+          "totalMembers": 1,
+          "headName": "Anup Bhogawade",
+          "headGender": "MALE",
+          "headAge": 42
+        },
+        "members": [
+          {
+            "id": "mem_1",
+            "fullName": "Anup Bhogawade",
+            "relationshipToHead": "Self / Head",
+            "gender": "MALE",
+            "age": 42,
+            "maritalStatus": "MARRIED",
+            "isLiterate": true,
+            "educationLevel": "GRADUATE",
+            "primaryOccupation": "Software Engineer"
+          }
+        ],
+        "acknowledgment": true
+      },
+      "submittedAt": "2026-09-01T14:15:44.565Z",
+      "status": "SUBMITTED"
+    }
+  },
+  "drafts": {},
+  "reports": {
+    "sample-rep-1": {
+      "id": "sample-rep-1",
+      "category": "ROADS",
+      "title": "Severe Potholes on Main Market Road",
+      "description": "Large deep potholes near the bus stop causing severe traffic slowdowns and waterlogging during monsoon.",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "locality": "Ward 14, Lohegaon",
+      "imageUrl": "",
+      "aiClusterId": "cluster-pune-roads-1",
+      "aiSeverityScore": 0.85,
+      "status": "AGGREGATED",
+      "upvotesCount": 14,
+      "createdAt": "2026-08-30T07:38:50.489Z"
+    },
+    "sample-rep-2": {
+      "id": "sample-rep-2",
+      "category": "WATER",
+      "title": "Low Pressure Drinking Water Supply",
+      "description": "Municipal pipeline water pressure has dropped significantly over the past week in residential sector 3.",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "locality": "Ward 14, Dhanori",
+      "imageUrl": "",
+      "aiClusterId": "cluster-pune-water-1",
+      "aiSeverityScore": 0.7,
+      "status": "OPEN",
+      "upvotesCount": 8,
+      "createdAt": "2026-08-31T07:38:50.490Z"
+    },
+    "sample-rep-3": {
+      "id": "sample-rep-3",
+      "category": "STREETLIGHTS",
+      "title": "Non-functional Streetlights on Station Road",
+      "description": "Four consecutive streetlights are dark after 7 PM, creating safety concerns for pedestrians and commuters.",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "locality": "Ward 12, Vishrantwadi",
+      "imageUrl": "",
+      "aiClusterId": "cluster-pune-lights-1",
+      "aiSeverityScore": 0.65,
+      "status": "OPEN",
+      "upvotesCount": 6,
+      "createdAt": "2026-09-01T02:38:50.490Z"
+    }
+  },
+  "auditLogs": [
+    {
+      "id": "log_dc649e343154c6fc",
+      "eventType": "AUTH_REGISTER_INITIATED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "metadata": {
+        "phone": "8087684711"
+      },
+      "createdAt": "2026-09-01T14:06:54.924Z"
+    },
+    {
+      "id": "log_c75da1606892f48e",
+      "eventType": "AUTH_SESSION_ESTABLISHED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "createdAt": "2026-09-01T14:07:10.400Z"
+    },
+    {
+      "id": "log_f7f547afed130e25",
+      "eventType": "CENSUS_SUBMISSION_COMPLETED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "metadata": {
+        "referenceCode": "CS-2026-D61CB0",
+        "hash": "b82670ada9cf0926f318a8f86f215b93ce2fd3dfd5fc91af0e9ef87c798e34d9"
+      },
+      "createdAt": "2026-09-01T14:08:01.954Z"
+    },
+    {
+      "id": "log_f7019725321065aa",
+      "eventType": "CENSUS_SUBMISSION_COMPLETED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "metadata": {
+        "referenceCode": "CS-2026-B79B0B",
+        "hash": "ed09bf5418a1cb6037fdf99fec6961f6a7eefc6b16619f3a9fdaca15b42d4f8e"
+      },
+      "createdAt": "2026-09-01T14:08:04.876Z"
+    },
+    {
+      "id": "log_ec39364ac8a7b26a",
+      "eventType": "CENSUS_SUBMISSION_COMPLETED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "metadata": {
+        "referenceCode": "CS-2026-553C6F",
+        "hash": "2f9dc577ef6badb1d0a348efe190a986da0c55de09248fdaee60c992e6691299"
+      },
+      "createdAt": "2026-09-01T14:08:33.946Z"
+    },
+    {
+      "id": "log_2efc280ea920959d",
+      "eventType": "CENSUS_SUBMISSION_COMPLETED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "metadata": {
+        "referenceCode": "CS-2026-E10762",
+        "hash": "c2f9afcfbb6d1ce845f090695bea3c8a0b0e7b3fe697db174dc91a9944412c0b"
+      },
+      "createdAt": "2026-09-01T14:15:09.108Z"
+    },
+    {
+      "id": "log_57e0f18b6ac4fa9b",
+      "eventType": "CENSUS_SUBMISSION_COMPLETED",
+      "actorId": "usr_757d1b074073e001",
+      "ipHash": "eff8e7ca506627fe",
+      "metadata": {
+        "referenceCode": "CS-2026-FD44AB",
+        "hash": "46c041523c0a1f429a6aad6946176a8e60d64422785898fb32bcd5d9dfdbf943"
+      },
+      "createdAt": "2026-09-01T14:15:44.572Z"
+    }
+  ]
+}
