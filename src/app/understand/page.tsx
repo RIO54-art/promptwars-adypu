@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
+import { SpeechButton } from "@/components/common/SpeechButton";
 import {
   BookOpen,
   PieChart,
@@ -18,29 +19,46 @@ import {
 export default function UnderstandPage() {
   const { t } = useI18n();
 
+  const speechHeaderText = `${t("understand.title", "Why the Census Matters to You")}. ${t(
+    "understand.subtitle",
+    "Census data directly shapes schools, hospitals, roads, water supply, and public services in your neighborhood."
+  )}`;
+
   const pillars = [
     {
       icon: PieChart,
       title: t("understand.pillars.planning.title", "Fair Resource Allocation"),
-      desc: t("understand.pillars.planning.desc", "Ensures government welfare funds, healthcare centers, and educational institutions are distributed where real families live."),
+      desc: t(
+        "understand.pillars.planning.desc",
+        "Ensures government welfare funds, healthcare centers, and educational institutions are distributed where real families live."
+      ),
       color: "text-blue-400 bg-blue-600/20 border-blue-500/30",
     },
     {
       icon: Vote,
       title: t("understand.pillars.representation.title", "Democratic Representation"),
-      desc: t("understand.pillars.representation.desc", "Determines parliamentary and legislative constituency boundaries so your community receives fair democratic voice."),
+      desc: t(
+        "understand.pillars.representation.desc",
+        "Determines parliamentary and legislative constituency boundaries so your community receives fair democratic voice."
+      ),
       color: "text-amber-400 bg-amber-600/20 border-amber-500/30",
     },
     {
       icon: ShieldCheck,
       title: t("understand.pillars.privacy.title", "Strict Data Privacy"),
-      desc: t("understand.pillars.privacy.desc", "Census records are protected by statistical secrecy. Personal data is never shared for commercial advertising or law enforcement."),
+      desc: t(
+        "understand.pillars.privacy.desc",
+        "Census records are protected by statistical secrecy. Personal data is never shared for commercial advertising or law enforcement."
+      ),
       color: "text-emerald-400 bg-emerald-600/20 border-emerald-500/30",
     },
     {
       icon: Building2,
       title: t("understand.pillars.community.title", "Community Empowerment"),
-      desc: t("understand.pillars.community.desc", "Connects demographic data with local civic issues to give community leaders actionable insights into neighborhood needs."),
+      desc: t(
+        "understand.pillars.community.desc",
+        "Connects demographic data with local civic issues to give community leaders actionable insights into neighborhood needs."
+      ),
       color: "text-violet-400 bg-violet-600/20 border-violet-500/30",
     },
   ];
@@ -68,15 +86,22 @@ export default function UnderstandPage() {
     <div className="space-y-12 py-6 max-w-4xl mx-auto">
       {/* Header */}
       <section className="text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-600/20 border border-blue-500/30 text-blue-400 text-xs font-semibold rounded-full">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Civic Education & Transparency</span>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-600/20 border border-blue-500/30 text-blue-400 text-xs font-semibold rounded-full">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Civic Education & Transparency</span>
+          </div>
+          <SpeechButton text={speechHeaderText} size="sm" />
         </div>
+
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
           {t("understand.title", "Why the Census Matters to You")}
         </h1>
         <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          {t("understand.subtitle", "Census data directly shapes schools, hospitals, roads, water supply, and public services in your neighborhood.")}
+          {t(
+            "understand.subtitle",
+            "Census data directly shapes schools, hospitals, roads, water supply, and public services in your neighborhood."
+          )}
         </p>
       </section>
 
@@ -89,8 +114,11 @@ export default function UnderstandPage() {
               key={i}
               className="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl shadow-xl space-y-3"
             >
-              <div className={`p-3 rounded-xl w-fit border ${p.color}`}>
-                <Icon className="w-6 h-6" />
+              <div className="flex items-center justify-between">
+                <div className={`p-3 rounded-xl w-fit border ${p.color}`}>
+                  <Icon className="w-6 h-6" />
+                </div>
+                <SpeechButton text={`${p.title}. ${p.desc}`} size="sm" />
               </div>
               <h2 className="text-lg font-bold text-white tracking-tight">{p.title}</h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{p.desc}</p>

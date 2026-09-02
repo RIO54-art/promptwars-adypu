@@ -16,6 +16,8 @@ import { MemberCard } from "@/components/census/MemberCard";
 import { ConsistencyBanner } from "@/components/census/ConsistencyBanner";
 import { AIGuideDrawer } from "@/components/census/AIGuideDrawer";
 import { analyzeCensusConsistency } from "@/lib/ai/consistency";
+import { AuthGuard } from "@/components/common/AuthGuard";
+import { INDIA_LOCATIONS, getCitiesForState } from "@/data/indiaLocations";
 import {
   saveCensusDraftLocal,
   getCensusDraftLocal,
@@ -208,7 +210,8 @@ export default function CensusWizardPage() {
   ];
 
   return (
-    <div className="space-y-8 py-4 max-w-4xl mx-auto">
+    <AuthGuard>
+      <div className="space-y-8 py-4 max-w-4xl mx-auto">
       {/* Wizard Header & Top Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
@@ -305,38 +308,76 @@ export default function CensusWizardPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            {/* STEP 1: State Selection */}
             <div>
               <label className="block text-slate-300 font-medium mb-1">
                 {t("census.dwelling.state", "State / Union Territory")} *
               </label>
-              <input
-                type="text"
+              <select
                 value={formData.dwelling.state}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const newSelectedState = e.target.value;
                   setFormData({
                     ...formData,
-                    dwelling: { ...formData.dwelling, state: e.target.value },
-                  })
-                }
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-blue-500"
-              />
+                    dwelling: {
+                      ...formData.dwelling,
+                      state: newSelectedState,
+                      district: "", // Clear city when state changes to prevent invalid combo
+                    },
+                  });
+                }}
+                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all cursor-pointer"
+              >
+                <option value="">{t("census.dwelling.selectState", "Select State / Union Territory...")}</option>
+                <optgroup label="States (28)">
+                  {INDIA_LOCATIONS.filter((l) => l.type === "STATE").map((loc) => (
+                    <option key={loc.name} value={loc.name}>
+                      {loc.name}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Union Territories (8)">
+                  {INDIA_LOCATIONS.filter((l) => l.type === "UT").map((loc) => (
+                    <option key={loc.name} value={loc.name}>
+                      {loc.name}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
             </div>
 
+            {/* STEP 2: City Selection (Dependent on Selected State) */}
             <div>
               <label className="block text-slate-300 font-medium mb-1">
-                {t("census.dwelling.district", "District")} *
+                {t("census.dwelling.city", "City / District")} *
               </label>
-              <input
-                type="text"
+              <select
                 value={formData.dwelling.district}
+                disabled={!formData.dwelling.state}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
                     dwelling: { ...formData.dwelling, district: e.target.value },
                   })
                 }
-                className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:ring-2 focus:ring-blue-500"
-              />
+                className={`w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all ${
+                  !formData.dwelling.state
+                    ? "opacity-50 cursor-not-allowed text-slate-500 border-slate-800"
+                    : "cursor-pointer"
+                }`}
+              >
+                <option value="">
+                  {formData.dwelling.state
+                    ? t("census.dwelling.selectCity", "Select City / District...")
+                    : t("census.dwelling.selectStateFirst", "Select State First")}
+                </option>
+                {formData.dwelling.state &&
+                  getCitiesForState(formData.dwelling.state).map((city) => (
+                    <option key={city} value={city}>
+                      {city}
+                    </option>
+                  ))}
+              </select>
             </div>
 
             <div>
@@ -731,5 +772,6 @@ export default function CensusWizardPage() {
         initialQuery={guideQuery}
       />
     </div>
+    </AuthGuard>
   );
 }

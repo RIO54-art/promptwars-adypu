@@ -1,17 +1,29 @@
 import { z } from "zod";
+import { isValidStateAndCity } from "@/data/indiaLocations";
 
-export const DwellingSchema = z.object({
-  state: z.string().min(2, "State is required").max(100),
-  district: z.string().min(2, "District is required").max(100),
-  subDistrict: z.string().min(2, "Tehsil / Sub-District is required").max(100),
-  villageTown: z.string().min(2, "Village or Town is required").max(100),
-  wardOrPin: z.string().min(3, "Ward number or 6-digit PIN code is required").max(20),
-  dwellingType: z.enum(["PUCCA", "SEMI_PUCCA", "KUTCHA"]),
-  ownershipStatus: z.enum(["OWNED", "RENTED", "OTHER"]),
-  drinkingWaterSource: z.enum(["TAP_INSIDE", "WELL", "HANDPUMP", "OTHER"]),
-  electricityAccess: z.boolean(),
-  sanitationFacility: z.enum(["EXCLUSIVE_FLUSH", "SHARED", "NONE"]),
-});
+export const DwellingSchema = z
+  .object({
+    state: z.string().min(2, "State is required").max(100),
+    district: z.string().min(2, "City/District is required").max(100),
+    subDistrict: z.string().min(2, "Tehsil / Sub-District is required").max(100),
+    villageTown: z.string().min(2, "Village or Town is required").max(100),
+    wardOrPin: z.string().min(3, "Ward number or 6-digit PIN code is required").max(20),
+    dwellingType: z.enum(["PUCCA", "SEMI_PUCCA", "KUTCHA"]),
+    ownershipStatus: z.enum(["OWNED", "RENTED", "OTHER"]),
+    drinkingWaterSource: z.enum(["TAP_INSIDE", "WELL", "HANDPUMP", "OTHER"]),
+    electricityAccess: z.boolean(),
+    sanitationFacility: z.enum(["EXCLUSIVE_FLUSH", "SHARED", "NONE"]),
+  })
+  .refine(
+    (data) => {
+      // Validate state and city combination server-side
+      return isValidStateAndCity(data.state, data.district);
+    },
+    {
+      message: "The selected city does not belong to the selected State/UT",
+      path: ["district"],
+    }
+  );
 
 export const HouseholdMemberSchema = z.object({
   id: z.string().min(1),

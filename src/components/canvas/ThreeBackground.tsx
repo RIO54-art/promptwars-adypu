@@ -41,30 +41,37 @@ export function ThreeBackground() {
     // Check reduced motion preference
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Create 3D particle nodes
-    const particleCount = Math.min(80, Math.floor((width * height) / 18000));
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      z: Math.random() * 2 + 0.5, // Depth factor
-      radius: Math.random() * 2.5 + 1,
-      baseAlpha: Math.random() * 0.4 + 0.15,
-      alpha: 0,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      color:
-        Math.random() > 0.4
-          ? { r: 56, g: 189, b: 248 } // Sky cyan
-          : Math.random() > 0.5
-          ? { r: 20, g: 184, b: 166 } // Teal accent
-          : { r: 245, g: 158, b: 11 }, // Amber highlight
-    }));
+    // Create 3D particle nodes with subtle Indian Tricolour + Chakra palette
+    const particleCount = Math.min(85, Math.floor((width * height) / 17000));
+    const particles = Array.from({ length: particleCount }, () => {
+      const colorRoll = Math.random();
+      let color = { r: 255, g: 255, b: 255 }; // White
+      if (colorRoll < 0.35) {
+        color = { r: 255, g: 153, b: 51 }; // Saffron (#FF9933)
+      } else if (colorRoll < 0.7) {
+        color = { r: 19, g: 136, b: 8 }; // India Green (#138808)
+      } else if (colorRoll < 0.88) {
+        color = { r: 59, g: 130, b: 246 }; // Ashoka Chakra Blue (#3B82F6)
+      }
+
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: Math.random() * 2 + 0.5, // Depth factor
+        radius: Math.random() * 2.2 + 1,
+        baseAlpha: Math.random() * 0.35 + 0.15,
+        alpha: 0,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color,
+      };
+    });
 
     // Ambient light nodes
     let time = 0;
 
     const render = () => {
-      time += prefersReducedMotion ? 0.002 : 0.01;
+      time += prefersReducedMotion ? 0.002 : 0.008;
 
       // Smooth mouse interpolation
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
@@ -73,29 +80,38 @@ export function ThreeBackground() {
       const parallaxX = (mouse.x - width / 2) * 0.03;
       const parallaxY = (mouse.y - height / 2) * 0.03;
 
-      // Deep atmospheric background gradient fill
-      ctx.fillStyle = "#070A12";
+      // Deep premium black background fill
+      ctx.fillStyle = "#05080E";
       ctx.fillRect(0, 0, width, height);
 
-      // Render 3D Volumetric Lighting Orbs
-      const light1X = width * 0.3 + Math.sin(time * 0.5) * 120 + parallaxX * 1.5;
-      const light1Y = height * 0.3 + Math.cos(time * 0.3) * 80 + parallaxY * 1.5;
-      const grad1 = ctx.createRadialGradient(light1X, light1Y, 10, light1X, light1Y, width * 0.45);
-      grad1.addColorStop(0, "rgba(14, 165, 233, 0.14)");
-      grad1.addColorStop(0.5, "rgba(20, 184, 166, 0.06)");
-      grad1.addColorStop(1, "rgba(7, 10, 18, 0)");
-
+      // Render Subtle Volumetric Tricolour Lighting Orbs
+      // Saffron Top-Left Aura
+      const light1X = width * 0.25 + Math.sin(time * 0.4) * 100 + parallaxX * 1.2;
+      const light1Y = height * 0.25 + Math.cos(time * 0.3) * 70 + parallaxY * 1.2;
+      const grad1 = ctx.createRadialGradient(light1X, light1Y, 10, light1X, light1Y, width * 0.4);
+      grad1.addColorStop(0, "rgba(255, 153, 51, 0.09)"); // Saffron glow
+      grad1.addColorStop(0.6, "rgba(255, 153, 51, 0.02)");
+      grad1.addColorStop(1, "rgba(5, 8, 14, 0)");
       ctx.fillStyle = grad1;
       ctx.fillRect(0, 0, width, height);
 
-      const light2X = width * 0.7 + Math.cos(time * 0.4) * 140 - parallaxX * 1.2;
-      const light2Y = height * 0.65 + Math.sin(time * 0.6) * 100 - parallaxY * 1.2;
-      const grad2 = ctx.createRadialGradient(light2X, light2Y, 10, light2X, light2Y, width * 0.5);
-      grad2.addColorStop(0, "rgba(139, 92, 246, 0.12)");
-      grad2.addColorStop(0.6, "rgba(59, 130, 246, 0.04)");
-      grad2.addColorStop(1, "rgba(7, 10, 18, 0)");
-
+      // India Green Bottom-Right Aura
+      const light2X = width * 0.75 + Math.cos(time * 0.35) * 120 - parallaxX * 1.2;
+      const light2Y = height * 0.7 + Math.sin(time * 0.5) * 90 - parallaxY * 1.2;
+      const grad2 = ctx.createRadialGradient(light2X, light2Y, 10, light2X, light2Y, width * 0.45);
+      grad2.addColorStop(0, "rgba(19, 136, 8, 0.08)"); // India Green glow
+      grad2.addColorStop(0.6, "rgba(19, 136, 8, 0.02)");
+      grad2.addColorStop(1, "rgba(5, 8, 14, 0)");
       ctx.fillStyle = grad2;
+      ctx.fillRect(0, 0, width, height);
+
+      // Navy Chakra Center-Blue Aura
+      const light3X = width * 0.5 + Math.sin(time * 0.2) * 80;
+      const light3Y = height * 0.45 + Math.cos(time * 0.25) * 60;
+      const grad3 = ctx.createRadialGradient(light3X, light3Y, 10, light3X, light3Y, width * 0.35);
+      grad3.addColorStop(0, "rgba(59, 130, 246, 0.07)"); // Chakra Blue glow
+      grad3.addColorStop(1, "rgba(5, 8, 14, 0)");
+      ctx.fillStyle = grad3;
       ctx.fillRect(0, 0, width, height);
 
       // Render Particles with 3D Depth & Mouse Reaction
@@ -124,7 +140,7 @@ export function ThreeBackground() {
         const mouseGlow = Math.max(0, 1 - dist / 180);
 
         p.alpha = p.baseAlpha + mouseGlow * 0.4;
-        const radius = p.radius * (1 + mouseGlow * 0.6) * p.z;
+        const radius = p.radius * (1 + mouseGlow * 0.5) * p.z;
 
         // Draw particle node
         ctx.beginPath();
@@ -141,13 +157,13 @@ export function ThreeBackground() {
           const ldy = renderY - render2Y;
           const ldist = Math.sqrt(ldx * ldx + ldy * ldy);
 
-          if (ldist < 110) {
-            const lineAlpha = (1 - ldist / 110) * 0.15 * Math.min(p.alpha, p2.alpha);
+          if (ldist < 105) {
+            const lineAlpha = (1 - ldist / 105) * 0.12 * Math.min(p.alpha, p2.alpha);
             ctx.beginPath();
             ctx.moveTo(renderX, renderY);
             ctx.lineTo(render2X, render2Y);
             ctx.strokeStyle = `rgba(148, 163, 184, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }

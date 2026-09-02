@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n/context";
 import { ProblemCategory } from "@/types/community";
 import { SecureUpload } from "@/components/community/SecureUpload";
 import { CategoryBadge } from "@/components/common/StatusBadge";
+import { AuthGuard } from "@/components/common/AuthGuard";
 import {
   Megaphone,
   MapPin,
@@ -80,7 +81,8 @@ export default function CommunityVoicePage() {
   };
 
   return (
-    <div className="space-y-8 py-4 max-w-3xl mx-auto">
+    <AuthGuard>
+      <div className="space-y-8 py-4 max-w-3xl mx-auto">
       {/* Header */}
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-600/20 text-teal-300 border border-teal-500/30 rounded-full text-xs font-semibold">
@@ -217,5 +219,6 @@ export default function CommunityVoicePage() {
         </button>
       </form>
     </div>
+    </AuthGuard>
   );
 }

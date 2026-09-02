@@ -3,12 +3,14 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
+import { useAuth } from "@/lib/auth/AuthContext";
 import { ShieldCheck, ArrowRight, RefreshCw, KeyRound, AlertCircle } from "lucide-react";
 
 function VerifyOtpContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { t } = useI18n();
+  const { checkAuth } = useAuth();
 
   const phone = searchParams.get("phone") || "9876543210";
   const purpose = searchParams.get("purpose") || "LOGIN";
@@ -50,7 +52,8 @@ function VerifyOtpContent() {
 
       const data = await res.json();
       if (res.ok) {
-        // Successful verification -> Go to Census
+        // Successful verification -> update auth state & go to Census
+        await checkAuth();
         router.push("/census");
       } else {
         setError(data.error || "Verification failed. Please check the code.");

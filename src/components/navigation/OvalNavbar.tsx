@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
+import { useAuth } from "@/lib/auth/AuthContext";
 import {
   Globe,
   Wifi,
@@ -14,6 +15,7 @@ import {
   Megaphone,
   BarChart3,
   User,
+  LogOut,
   Menu,
   X,
 } from "lucide-react";
@@ -21,6 +23,7 @@ import {
 export function OvalNavbar() {
   const pathname = usePathname();
   const { t, language, openLanguageModal } = useI18n();
+  const { user, isAuthenticated, logout } = useAuth();
   const [isOnline, setIsOnline] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -133,14 +136,37 @@ export function OvalNavbar() {
               <span className="font-semibold">{getLanguageLabel()}</span>
             </button>
 
-            {/* Auth / Profile Link */}
-            <Link
-              href="/auth/login"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-full transition-all shadow-md shadow-blue-900/30 focus:outline-none focus:ring-2 focus:ring-blue-400"
-            >
-              <User className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{t("nav.login", "Sign In")}</span>
-            </Link>
+            {/* Auth / User Profile / Logout */}
+            {isAuthenticated ? (
+              <div className="flex items-center gap-1.5">
+                <div
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-300 bg-teal-950/40 border border-teal-500/30 rounded-full"
+                  title={`Logged in as ${user?.fullName}`}
+                >
+                  <User className="w-3.5 h-3.5 text-teal-400" />
+                  <span className="hidden sm:inline max-w-[100px] truncate">{user?.fullName || "Citizen"}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-rose-300 bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  title={t("nav.logout", "Logout")}
+                  aria-label={t("nav.logout", "Logout")}
+                >
+                  <LogOut className="w-3.5 h-3.5 text-rose-400" />
+                  <span className="hidden sm:inline">{t("nav.logout", "Logout")}</span>
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/auth/login"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-500 hover:to-teal-400 rounded-full transition-all shadow-md shadow-blue-900/30 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{t("nav.login", "Sign In")}</span>
+              </Link>
+            )}
 
             {/* Mobile Menu Toggle Button */}
             <button

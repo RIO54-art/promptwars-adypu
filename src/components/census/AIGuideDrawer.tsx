@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Sparkles, X, Send, BookOpen, Lightbulb, ShieldCheck } from "lucide-react";
 import { explainTerminology, ExplainerResponse } from "@/lib/ai/explainer";
+import { SpeechButton } from "@/components/common/SpeechButton";
 
 interface Props {
   isOpen: boolean;
